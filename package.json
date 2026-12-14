@@ -38,7 +38,7 @@
     "helmet": "^8.1.0",
     "ioredis": "^5.4.1",
     "nocache": "^4.0.0",
-    "node-html-parser": "^7.0.0",
+    "node-html-parser": "^9.0.22",
     "require-directory": "^2.1.1",
     "swagger-ui-express": "^5.0.1",
     "ts-node": "^10.9.2",
@@ -69,7 +69,7 @@
     "@typescript-eslint/eslint-plugin": "^8.71.1",
     "@typescript-eslint/parser": "^8.71.1",
     "chai": "^4.3.10",
-    "cross-env": "^7.0.3",
+    "cross-env": "^10.1.0",
     "eslint": "^10.12.0",
     "globals": "^17.13.0",
     "ioredis-mock": "^8.9.0",
@@ -79,7 +79,7 @@
     "odhin-reports-playwright": "patch:odhin-reports-playwright@npm%3A1.1.8#~/.yarn/patches/odhin-reports-playwright-npm-1.1.8-a445ed88b7.patch",
     "sinon": "^19.0.2",
     "sonar-scanner": "^3.1.0",
-    "ws": "^8.21.1"
+    "ws": "^8.23.2"
   },
   "nyc": {
     "extension": [
