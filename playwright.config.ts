@@ -39,6 +39,7 @@ const resolveEnvironment = (env: EnvMap): string => {
 };
 
 const workerCount = 1;
+const hostedRun = Boolean(process.env.CI || process.env.JENKINS_URL);
 const odhinOutputFolder = process.env.PLAYWRIGHT_REPORT_FOLDER ?? "functional-output/tests/playwright-api/odhin-report";
 const odhinIndexFilename = process.env.PLAYWRIGHT_REPORT_INDEX_FILENAME ?? "xui-playwright-api.html";
 const targetEnvironment = process.env.TEST_TYPE ?? resolveEnvironment(process.env);
@@ -98,8 +99,11 @@ export default defineConfig({
   ],
   use: {
     baseURL: process.env.PLAYWRIGHT_BASE_URL ?? process.env.TEST_URL ?? "http://localhost:8080",
-    trace: { mode: "retain-on-failure", snapshots: { dom: true, aria: true, screen: true }, screenshots: true, sources: true },
-    screenshot: "only-on-failure",
+    // The shared Jenkins runner archives functional-output before ICP’s report callback.
+    trace: hostedRun
+      ? "off"
+      : { mode: "retain-on-failure", snapshots: { dom: true, aria: true, screen: true }, screenshots: true, sources: true },
+    screenshot: hostedRun ? "off" : "only-on-failure",
     video: "off",
   },
   projects: [{ name: "functional", testMatch: [functionalSpecPattern] }],
