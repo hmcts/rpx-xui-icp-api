@@ -141,8 +141,11 @@ Run functional Playwright tests:
 
     yarn test:functional
 
-The functional command uses the Playwright functional project. Run linting and
-the main local checks with:
+The functional command uses the Playwright 1.66.0 functional project. The
+shared Jenkins runner archives the output before the ICP report callback, so
+hosted runs suppress raw traces and screenshots at capture. Odhín, JUnit and
+Perfetto remain enabled. Runs with CI set also produce JSON. Run linting and the
+main local checks with:
 
     yarn lint
     yarn cichecks
