@@ -102,8 +102,9 @@ Local development and preview deployments use `REDIS_HOST` and `REDIS_PORT`
 secret so they use their own Redis instance.
 
 Switching caches starts with an empty session store. Existing presentation
-sessions must be recreated after deployment. The legacy cache remains
-provisioned during the transition.
+sessions must be recreated after deployment. Terraform no longer manages the
+legacy cache or its password secret; state-removal blocks preserve existing
+Azure resources without provisioning or importing them.
 
 
 API documentation and health
@@ -141,8 +142,11 @@ Run functional Playwright tests:
 
     yarn test:functional
 
-The functional command uses the Playwright functional project. Run linting and
-the main local checks with:
+The functional command uses the Playwright 1.66.0 functional project. The
+shared Jenkins runner archives the output before the ICP report callback, so
+hosted runs suppress raw traces and screenshots at capture. Odhín, JUnit and
+Perfetto remain enabled. Runs with CI set also produce JSON. Run linting and the
+main local checks with:
 
     yarn lint
     yarn cichecks
